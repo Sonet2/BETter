@@ -1,13 +1,11 @@
 from datetime import datetime, timezone
 from typing import Optional
-from sqlalchemy import create_engine, String, ForeignKey, UniqueConstraint
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import String, ForeignKey, UniqueConstraint
+from sqlalchemy.orm import  Mapped, mapped_column
 from enum import StrEnum
 
-engine = create_engine("sqlite:///database.db")
+from database import Base
 
-class Base(DeclarativeBase):
-    pass
 class User(Base):
     __tablename__ = "users"
 
@@ -46,4 +44,3 @@ class Prediction(Base):
     points: Mapped[Optional[int]] = mapped_column(default=None)
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
 
-Base.metadata.create_all(engine)
