@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, AwareDatetime, AfterValidator, model_validator
 from typing import Annotated
 from datetime import datetime, timezone
+import models
 
 def validate_kickoff_time(dt: AwareDatetime) -> AwareDatetime:
     if dt < datetime.now(timezone.utc):
@@ -18,3 +19,21 @@ class MatchCreate(BaseModel):
         if self.home_team == self.away_team:
             raise ValueError("Home team and away team cannot be the same.")
         return self
+
+def mark_as_utc(dt: datetime) -> datetime:
+    return dt.replace(tzinfo=timezone.utc)
+
+WithUTC = Annotated[datetime, AfterValidator(mark_as_utc)]
+    
+
+class MatchRead(BaseModel):
+    model_config = {
+        "from_attributes": True,
+    }
+    id: int
+    home_team: str
+    away_team: str
+    kickoff_time: WithUTC
+    status: models.MatchStatus
+    home_score: int | None = None
+    away_score: int | None = None
