@@ -22,7 +22,7 @@ class MatchStatus(StrEnum):
 
 class Match(Base):
     __tablename__ = "matches"
-    
+    __table_args__ = (UniqueConstraint("home_team", "away_team", "kickoff_time"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     home_team: Mapped[str]
@@ -35,6 +35,7 @@ class Match(Base):
 class Prediction(Base):
     __tablename__ = "predictions"
     __table_args__ = (UniqueConstraint("user_id", "match_id"),)
+   
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
@@ -43,4 +44,6 @@ class Prediction(Base):
     predicted_away_score: Mapped[int] 
     points: Mapped[Optional[int]] = mapped_column(default=None)
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+    UniqueConstraint("user_id", "match_id", name="unique_user_match")
+
 
