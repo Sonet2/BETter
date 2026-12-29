@@ -2,11 +2,11 @@ from pydantic import BaseModel, Field, AwareDatetime, AfterValidator, model_vali
 from typing import Annotated
 from datetime import datetime, timezone
 
-def is_now_or_future(dt: AwareDatetime) -> AwareDatetime:
+def validate_kickoff_time(dt: AwareDatetime) -> AwareDatetime:
     if dt < datetime.now(timezone.utc):
         raise ValueError("Kickoff time must be in the future.")
-    return dt
-NowOrFutureValidator = Annotated[AwareDatetime, AfterValidator(is_now_or_future)]
+    return dt.astimezone(timezone.utc)
+NowOrFutureValidator = Annotated[AwareDatetime, AfterValidator(validate_kickoff_time)]
 
 class MatchCreate(BaseModel):
     home_team: str = Field(min_length = 3, max_length = 50, description = "Name of the home team")

@@ -44,6 +44,5 @@ class Prediction(Base):
     predicted_away_score: Mapped[int] 
     points: Mapped[Optional[int]] = mapped_column(default=None)
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
-    UniqueConstraint("user_id", "match_id", name="unique_user_match")
 
 
