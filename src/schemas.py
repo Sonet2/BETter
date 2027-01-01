@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, AwareDatetime, AfterValidator, model_validator
 from typing import Annotated
 from datetime import datetime, timezone
+from sqlalchemy.orm import Session
 import models
 
 def validate_kickoff_time(dt: AwareDatetime) -> AwareDatetime:
@@ -37,3 +38,9 @@ class MatchRead(BaseModel):
     status: models.MatchStatus
     home_score: int | None = None
     away_score: int | None = None
+
+
+class MatchResultUpdate(BaseModel):
+    home_score: int = Field(ge=0, description="Final score of the home team")
+    away_score: int = Field(ge=0, description="Final score of the away team")
+
